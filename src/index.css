@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/*
+ * デザイントークン（docs/UI_DESIGN_SPEC.md）
+ * メインシステム: Microsoft Fluent 2（4px 基準）。余白は Tailwind の
+ * spacing スケール（0.25rem = 4px）がそのまま Fluent 2 の単一体系になる。
+ */
+@theme {
+  /*
+   * 補助文字のコントラスト是正（WCAG AA: 4.5:1 以上）。
+   * 既定の zinc-500 #71717a は背景 #0b0f14 比 3.98:1、zinc-600 #52525b は
+   * 2.49:1 で不合格のため、色相を保ったまま明度だけ引き上げる。
+   * zinc-500 → #9099a6（6.67:1）、zinc-600 → #7d8590（5.15:1）。
+   * 全モジュールの text-zinc-500/600（64 箇所）に一括で効く。
+   */
+  --color-zinc-500: #9099a6;
+  --color-zinc-600: #7d8590;
+}
+
+html {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #0b0f14;
+  color: #e6edf3;
+}
+
+body {
+  font-family:
+    system-ui, -apple-system, "Segoe UI", "Yu Gothic UI", "Hiragino Kaku Gothic ProN",
+    "Noto Sans JP", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 数値が並ぶ表・一覧で桁を揃える */
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * キーボードフォーカスの可視化（全操作要素共通）。
+ * 入力欄の outline-none やボタンの無指定でも、Tab 操作時は必ず見える。
+ * マウスクリック時は :focus-visible が付かないため見た目は変わらない。
+ */
+:focus-visible {
+  outline: 2px solid #38bdf8; /* sky-400、背景比 8.97:1 */
+  outline-offset: 2px;
+}
+
+/* Tailwind v4 の preflight はボタンのカーソルを default にするため戻す */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+select:not(:disabled),
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+input[type="range"]:not(:disabled),
+input[type="color"]:not(:disabled),
+label:has(> input[type="checkbox"]:not(:disabled)) {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background-color: #0369a1; /* sky-700 */
+  color: #f0f9ff;
+}
+
+/* 処理中スピナー等のアニメーションを OS 設定に追従させる */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

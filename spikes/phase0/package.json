@@ -1,0 +1,17 @@
+{
+  "name": "edgetx-phase0-spike",
+  "version": "0.1.0",
+  "description": "Phase 0 offline spike: radio.yml CRC-16 checksum write/verify + eemeli-yaml round-trip fidelity",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "roundtrip": "node roundtrip.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "yaml": "^2.9.1"
+  }
+}
